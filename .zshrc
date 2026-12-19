@@ -8,6 +8,8 @@ export CPPFLAGS="-I/usr/local/opt/openssl@3/include"
 export "PATH=/usr/local/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate zsh)"
+export EDITOR=nvim
+export VISUAL=nvim
 
 PROMPT='%n@mba %1~ %# '
 
@@ -64,7 +66,7 @@ alias gf="git fetch"
 alias gps="git push"
 alias gpl="git pull"
 alias gst="git status"
-alias gb="git branch -a"
+alias gb="git branch"
 alias gco="git checkout"
 alias gsw="git switch"
 alias gc="git commit -m"
@@ -81,7 +83,7 @@ alias mda='md -a .'
 
 alias c='cargo'
 
-# 関数
+# マークダウンをPDFへ変換する関数
 md2pdf() {
   pandoc "$1" \
     -o "${1%.md}.pdf" \
@@ -91,4 +93,11 @@ md2pdf() {
 
 tabn() {
   wezterm cli set-tab-title "$1"
+}
+
+# ghqでリポジトリ検索
+function repo() {
+  local dir
+  dir=$(ghq list -p | fzf) || return
+  cd "$dir"
 }
