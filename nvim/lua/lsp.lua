@@ -101,6 +101,16 @@ vim.lsp.config('*', {
   capabilities = capabilities,
 })
 
+vim.lsp.config('marksman', {
+  root_dir = function(bufnr, on_dir)
+    -- Marksman は閉じた文書をディスクから再読込するため、Diffview の仮想ファイルは除外する。
+    if vim.startswith(vim.api.nvim_buf_get_name(bufnr), 'diffview://') then
+      return
+    end
+    on_dir(vim.fs.root(bufnr, { '.marksman.toml', '.git' }))
+  end,
+})
+
 require("mason-lspconfig").setup({
   ensure_installed = lsp_servers,
 })

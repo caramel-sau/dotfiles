@@ -31,6 +31,8 @@ return {
       })
     end,
     keys = {
+      { "<leader>gc", "<cmd>Telescope git_commits<cr>", desc = "Find Git commits" },
+      { "<leader>gt", "<cmd>Telescope git_branches<cr>", desc = "Find Git branches" },
       { "<leader>ff", "<cmd>Telescope find_files hidden=true<cr>", desc = "Find Files" },
       { "<leader>fg", "<cmd>Telescope live_grep hidden=true<cr>",  desc = "Live Grep" },
       { "<leader>fb", "<cmd>Telescope buffers<cr>",                desc = "Find Buffers" },

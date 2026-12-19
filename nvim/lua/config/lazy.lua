@@ -31,6 +31,7 @@ require("lazy").setup({
     { import = "plugins.theme" },
     { import = "plugins.indent" },
     { import = "plugins.diff" },
+    { import = "plugins.lazygit" },
     { import = "plugins.copilot" },
     { import = "plugins.gitsigns" },
     { import = "plugins.surround" },

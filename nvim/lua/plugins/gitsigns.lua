@@ -1,6 +1,6 @@
 return {
   "lewis6991/gitsigns.nvim",
-  events = { "BufReadPre", "BufNewFile" },
+  event = { "BufReadPre", "BufNewFile" },
   config = function()
     require('gitsigns').setup({
       on_attach = function(bufnr)
@@ -11,6 +11,12 @@ return {
           opts.buffer = bufnr
           vim.keymap.set(mode, l, r, opts)
         end
+
+        map('n', '<leader>gp', gitsigns.preview_hunk, { desc = 'Preview hunk' })
+        map('n', '<leader>gs', gitsigns.stage_hunk, { desc = 'Stage hunk' })
+        map('n', '<leader>gr', gitsigns.reset_hunk, { desc = 'Reset hunk' })
+        map('n', '<leader>gb', gitsigns.blame_line, { desc = 'Blame line' })
+        map('n', '<leader>gB', gitsigns.toggle_current_line_blame, { desc = 'Toggle line blame' })
 
         -- Navigation
         map('n', ']c', function()
